@@ -15,7 +15,7 @@ The interface should feel:
 - Approachable
 - Slightly playful without becoming gimmicky
 
-The primary visual surface is a warm/light neutral background with white elevated surfaces. Dark text provides strong readability, while a vivid purple-blue accent identifies Grab's primary actions and AI-powered moments.
+The primary visual surface is a clean white background with subtle elevated surfaces. Deep slate text provides strong readability, while a warm Prometheus amber/terracotta accent identifies Grab's primary actions and AI-powered moments, paired with a sophisticated slate cyan/teal secondary accent.
 
 Avoid the visual language of generic AI chat applications. Grab should not look like a chat interface, developer tool, or productivity dashboard.
 
@@ -31,26 +31,30 @@ Do not use gradients as a primary visual treatment. Use subtle color changes, el
 
 All UI components must use the defined design tokens. Do not introduce arbitrary hardcoded colors in components.
 
-| Role | CSS Variable | Value |
-| --- | --- | --- |
-| Page background | `--bg-base` | `#F7F7F5` |
-| Surface | `--bg-surface` | `#FFFFFF` |
-| Elevated surface | `--bg-elevated` | `#FFFFFF` |
-| Primary text | `--text-primary` | `#171717` |
-| Secondary text | `--text-secondary` | `#525252` |
-| Muted text | `--text-muted` | `#737373` |
-| Primary accent | `--accent-primary` | `#635BFF` |
-| Accent pressed | `--accent-pressed` | `#5148E5` |
-| Accent soft | `--accent-soft` | `#EEECFF` |
-| Border | `--border-default` | `#E5E5E3` |
-| Border strong | `--border-strong` | `#D4D4D0` |
-| State error | `--state-error` | `#DC2626` |
-| State-error soft | `--state-error-soft` | `#FEF2F2` |
-| State success | `--state-success` | `#16A34A` |
-| State-success soft | `--state-success-soft` | `#F0FDF4` |
-| State warning | `--state-warning` | `#D97706` |
-| State-warning soft | `--state-warning-soft` | `#FFFBEB` |
-| Overlay | `--overlay` | `rgba(0,0,0,0.28)` |
+### Light Theme (Prometheus)
+
+| Role | CSS Variable | OKLCH Value | Hex Value |
+| --- | --- | --- | --- |
+| Page background | `--bg-base` / `--background` | `oklch(1.0 0 0)` | `#FFFFFF` |
+| Surface | `--bg-surface` / `--card` | `oklch(1.0 0 0)` | `#FFFFFF` |
+| Elevated surface | `--bg-elevated` | `oklch(1.0 0 0)` | `#FFFFFF` |
+| Primary text | `--text-primary` / `--foreground` | `oklch(0.2101 0.0318 264.6645)` | `#111827` |
+| Secondary text | `--text-secondary` | `oklch(0.42 0.028 264.5)` | `#4B5563` |
+| Muted text | `--text-muted` / `--muted-foreground` | `oklch(0.5510 0.0234 264.3637)` | `#6B7280` |
+| Primary accent | `--accent-primary` / `--primary` | `oklch(0.6716 0.1368 48.5130)` | `#D87943` |
+| Accent pressed | `--accent-pressed` | `oklch(0.60 0.145 48.5)` | `#C46430` |
+| Accent soft | `--accent-soft` | `oklch(0.965 0.025 48.5)` | `#FBEDE5` |
+| Secondary accent | `--secondary` | `oklch(0.5360 0.0398 196.0280)` | `#527575` |
+| Muted surface | `--muted` / `--bg-element` | `oklch(0.9670 0.0029 264.5419)` | `#F3F4F6` |
+| Border | `--border-default` / `--border` | `oklch(0.9276 0.0058 264.5313)` | `#E5E7EB` |
+| Border strong | `--border-strong` | `oklch(0.85 0.01 264.5)` | `#D1D5DB` |
+| State error | `--state-error` / `--destructive` | `oklch(0.6368 0.2078 25.3313)` | `#EF4444` |
+| State-error soft | `--state-error-soft` | `oklch(0.97 0.03 25.3)` | `#FEF2F2` |
+| State success | `--state-success` | `oklch(0.65 0.18 145.0)` | `#16A34A` |
+| State-success soft | `--state-success-soft` | `oklch(0.97 0.03 145.0)` | `#F0FDF4` |
+| State warning | `--state-warning` | `oklch(0.72 0.14 75.0)` | `#D97706` |
+| State-warning soft | `--state-warning-soft` | `oklch(0.97 0.03 75.0)` | `#FFFBEB` |
+| Overlay | `--overlay` | - | `rgba(0,0,0,0.28)` |
 
 The accent color should be used intentionally for:
 
@@ -67,11 +71,11 @@ Black/neutral text should remain the dominant visual language.
 
 ## Typography
 
-Use a clean, modern sans-serif optimized for mobile readability.
+Use a clean, modern sans-serif optimized for mobile and web readability.
 
 | Role | Font | Variable |
 | --- | --- | --- |
-| UI text | Inter | `--font-sans` |
+| UI text | Lexend | `--font-sans` |
 | Code/mono | JetBrains Mono | `--font-mono` |
 
 Typography should prioritize hierarchy and readability rather than visual decoration.
