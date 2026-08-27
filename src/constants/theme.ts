@@ -9,18 +9,32 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
+    text: '#111827',
     background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    backgroundElement: '#F3F4F6',
+    backgroundSelected: '#FBEDE5',
+    textSecondary: '#4B5563',
+    tint: '#D87943',
+    accent: '#D87943',
+    accentPressed: '#C46430',
+    accentSoft: '#FBEDE5',
+    secondary: '#527575',
+    border: '#E5E7EB',
+    borderStrong: '#D1D5DB',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#C1C1C1',
+    background: '#121113',
+    backgroundElement: '#222222',
+    backgroundSelected: '#2E2018',
+    textSecondary: '#888888',
+    tint: '#E78A53',
+    accent: '#E78A53',
+    accentPressed: '#D87943',
+    accentSoft: '#2E2018',
+    secondary: '#5F8787',
+    border: '#222222',
+    borderStrong: '#333333',
   },
 } as const;
 
@@ -44,9 +58,9 @@ export const Fonts = Platform.select({
     mono: 'monospace',
   },
   web: {
-    sans: 'var(--font-display)',
+    sans: 'var(--font-sans)',
     serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
+    rounded: 'var(--font-sans)',
     mono: 'var(--font-mono)',
   },
 });

@@ -49,15 +49,36 @@ export default function HomeScreen() {
   }, []);
 
   useEffect(() => {
-    void refreshSelection();
-    void refreshSetup();
+    let isMounted = true;
+    const initialize = async () => {
+      if (!isMounted || !grabScreen) return;
+      const path = await grabScreen.getLatestSelection();
+      if (isMounted && path) {
+        setSelectionPath(path);
+        setStatus('Selection received');
+      }
+      if (Platform.OS === 'android') {
+        try {
+          const perm = await grabScreen.hasOverlayPermission();
+          if (isMounted) setHasOverlayPermission(perm);
+        } catch {
+          if (isMounted) setHasOverlayPermission(null);
+        }
+      }
+    };
+
+    void initialize();
+
     const subscription = AppState.addEventListener('change', (nextState) => {
       if (nextState === 'active') {
         void refreshSelection();
         void refreshSetup();
       }
     });
-    return () => subscription.remove();
+    return () => {
+      isMounted = false;
+      subscription.remove();
+    };
   }, [refreshSelection, refreshSetup]);
 
   async function armGrab() {
